@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { NewsCard } from '@/components/NewsCard'
-import { FloatingAssistantButton } from '@/components/FloatingAssistantButton'
+import SiriAssistant from '@/components/SiriAssistant'
 import { Search, TrendingUp } from 'lucide-react'
 import Link from 'next/link'
 
@@ -45,6 +45,9 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950">
+      {/* Siri Assistant */}
+      <SiriAssistant />
+
       {/* Header */}
       <header className="sticky top-0 z-30 border-b border-border/50 backdrop-blur-md bg-white/80 dark:bg-black/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">

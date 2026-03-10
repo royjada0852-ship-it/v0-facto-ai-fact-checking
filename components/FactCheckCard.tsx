@@ -34,14 +34,14 @@ export function FactCheckCard({
   const IconComponent = styles.icon
 
   return (
-    <div className="glass-card p-6 space-y-4">
+    <div className="glass-card p-6 space-y-4 animate-scale-in hover:shadow-lg hover:shadow-blue-500/10 transition-all duration-300">
       <div className="flex items-center justify-between">
-        <Badge className={`${styles.bg} ${styles.text} border-0 text-base py-1 px-4 flex items-center gap-2`}>
-          <IconComponent className="w-5 h-5" />
+        <Badge className={`${styles.bg} ${styles.text} border-0 text-base py-1 px-4 flex items-center gap-2 animate-pulse-glow`}>
+          <IconComponent className="w-5 h-5 animate-float" />
           {verdict}
         </Badge>
         <div className="text-right">
-          <div className="text-2xl font-bold text-accent">{confidence}%</div>
+          <div className="text-2xl font-bold text-accent animate-bounce-soft">{confidence}%</div>
           <div className="text-xs text-muted-foreground">Confidence</div>
         </div>
       </div>
