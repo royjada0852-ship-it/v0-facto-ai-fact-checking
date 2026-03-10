@@ -137,3 +137,5 @@ export function FloatingAssistantButton() {
     </>
   )
 }
+
+export { FloatingAssistantButton }
