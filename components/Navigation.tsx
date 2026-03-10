@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Home, Compass, Zap, BookOpen, Code } from 'lucide-react';
+import { Menu, X, Home, BookOpen, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export default function Navigation() {
@@ -12,10 +12,8 @@ export default function Navigation() {
 
   const navItems = [
     { href: '/', label: 'Home', icon: Home },
-    { href: '/explore', label: 'Explore', icon: Compass },
-    { href: '/demo', label: 'Demo', icon: Zap },
     { href: '/how-it-works', label: 'How It Works', icon: BookOpen },
-    { href: '/api-integrations', label: 'API Docs', icon: Code }
+    { href: '/history', label: 'My History', icon: Zap }
   ];
 
   const isActive = (href: string) => pathname === href;
