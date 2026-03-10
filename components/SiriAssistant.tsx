@@ -1,10 +1,15 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Mic, MicOff, Image, Link2, Video, Type, X, Loader, CheckCircle, AlertCircle } from 'lucide-react';
+import { Mic, MicOff, Image, Link2, Video, Type, X, Loader, CheckCircle, AlertCircle, Settings } from 'lucide-react';
 import { FactoVoiceRecognition } from '@/lib/voiceRecognition';
 import { ScreenCaptureManager } from '@/lib/screenCapture';
 import { processingManager, type ProcessingState } from '@/lib/processingManager';
+import { ResultPopup } from '@/components/ResultPopup';
+import { UserSettings } from '@/components/UserSettings';
+import { getPreferences } from '@/lib/userPreferences';
+import { speakResult, stopSpeaking } from '@/lib/voiceResult';
+import { FactCheckResult } from '@/lib/resultFormatter';
 
 export default function SiriAssistant() {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -15,6 +20,10 @@ export default function SiriAssistant() {
     progress: 0,
     currentStep: ''
   });
+  const [showResult, setShowResult] = useState(false);
+  const [resultData, setResultData] = useState<FactCheckResult | null>(null);
+  const [showSettings, setShowSettings] = useState(false);
+  const [isSpeaking, setIsSpeaking] = useState(false);
 
   const [voiceRecognition] = React.useState(() =>
     new FactoVoiceRecognition({
@@ -34,7 +43,38 @@ export default function SiriAssistant() {
   const screenCapture = React.useRef(new ScreenCaptureManager());
 
   useEffect(() => {
-    const unsubscribe = processingManager.subscribe(setProcessingState);
+    const unsubscribe = processingManager.subscribe((state) => {
+      setProcessingState(state);
+      
+      // Handle completion
+      if (state.status === 'complete' && state.result) {
+        setResultData(state.result);
+        setShowResult(true);
+        
+        // Auto-read results if enabled
+        const prefs = getPreferences();
+        if (prefs.autoReadResults && (prefs.outputMode === 'voice' || prefs.outputMode === 'both')) {
+          const speechOptions = {
+            rate: prefs.voiceSpeed === 'slow' ? 0.7 : prefs.voiceSpeed === 'fast' ? 1.3 : 1.0,
+            pitch: prefs.voiceGender === 'male' ? 0.8 : 1.2,
+            volume: 1.0,
+            voiceGender: prefs.voiceGender,
+            language: {
+              en: 'en-US',
+              es: 'es-ES',
+              fr: 'fr-FR',
+              de: 'de-DE',
+            }[prefs.resultLanguage],
+          };
+          
+          setIsSpeaking(true);
+          speakResult(state.result, speechOptions, undefined, () => setIsSpeaking(false), (error) => {
+            console.error('Speech error:', error);
+            setIsSpeaking(false);
+          });
+        }
+      }
+    });
     return () => unsubscribe();
   }, []);
 
@@ -201,12 +241,20 @@ export default function SiriAssistant() {
               <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
               <span className="text-white font-semibold">Facto Assistant</span>
             </div>
-            <button
-              onClick={() => setIsExpanded(false)}
-              className="text-white/70 hover:text-white transition-colors"
-            >
-              <X className="w-5 h-5" />
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setShowSettings(true)}
+                className="text-white/70 hover:text-white transition-colors p-1.5"
+              >
+                <Settings className="w-4 h-4" />
+              </button>
+              <button
+                onClick={() => setIsExpanded(false)}
+                className="text-white/70 hover:text-white transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
           </div>
 
           {/* Content */}
@@ -302,6 +350,20 @@ export default function SiriAssistant() {
           animation-delay: 2s;
         }
       `}</style>
+
+      {/* Result Popup */}
+      {resultData && (
+        <ResultPopup
+          result={resultData}
+          isVisible={showResult}
+          onClose={() => setShowResult(false)}
+          duration={getPreferences().textPopupDuration}
+          language={getPreferences().resultLanguage}
+        />
+      )}
+
+      {/* User Settings */}
+      <UserSettings isOpen={showSettings} onClose={() => setShowSettings(false)} />
     </>
   );
 }
