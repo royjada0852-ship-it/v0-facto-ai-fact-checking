@@ -7,6 +7,8 @@ import { Badge } from '@/components/ui/badge'
 import { NewsCard } from '@/components/NewsCard'
 import SiriAssistant from '@/components/SiriAssistant'
 import { FloatingAssistantButton } from '@/components/FloatingAssistantButton'
+import { TrendWidget } from '@/components/TrendWidget'
+import { ClaimHistoryPanel } from '@/components/ClaimHistoryPanel'
 import { Search, TrendingUp } from 'lucide-react'
 import Link from 'next/link'
 
@@ -32,8 +34,10 @@ export default function Home() {
     const fetchNews = async () => {
       try {
         const response = await fetch(`/api/get-news?category=${selectedCategory === 'All' ? 'all' : selectedCategory}`)
-        const data = await response.json()
-        setNews(data.news)
+        const result = await response.json()
+        // Handle new API response format with success flag
+        const newsData = result.data?.news || result.news || []
+        setNews(newsData)
       } catch (error) {
         console.error('[v0] Error fetching news:', error)
       } finally {
@@ -67,6 +71,9 @@ export default function Home() {
             <nav className="hidden md:flex items-center gap-6">
               <Link href="/how-it-works" className="text-sm text-muted-foreground hover:text-accent transition-smooth">
                 How It Works
+              </Link>
+              <Link href="/history" className="text-sm text-muted-foreground hover:text-accent transition-smooth">
+                My History
               </Link>
               <Link href="/news" className="text-sm text-muted-foreground hover:text-accent transition-smooth">
                 News Feed
@@ -130,50 +137,47 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Trending Section */}
-        <div className="mb-12">
-          <div className="flex items-center gap-2 mb-4">
-            <TrendingUp className="w-5 h-5 text-orange-500" />
-            <h2 className="text-xl font-bold text-foreground">Trending Misinformation</h2>
-          </div>
-          <div className="glass-card p-4 space-y-2">
-            {[
-              'Climate change predictions are exaggerated',
-              'Vaccine causes 5G interference',
-              'Celebrity death hoax spreads on social media',
-            ].map((claim, idx) => (
-              <div
-                key={idx}
-                className="flex items-center gap-3 p-3 hover:bg-white/30 dark:hover:bg-white/5 rounded-lg transition-smooth cursor-pointer"
-              >
-                <Badge className="bg-red-500/20 text-red-600 dark:text-red-400 border-0">
-                  Misinformation
-                </Badge>
-                <p className="text-sm text-foreground flex-1">{claim}</p>
+        {/* Main Content Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+          {/* Main Column */}
+          <div className="lg:col-span-2 space-y-8">
+            {/* News Feed */}
+            <div>
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-2xl font-bold text-foreground">Verified News Feed</h2>
+                <Link href="/news" className="text-sm text-accent hover:text-accent/80">
+                  View All
+                </Link>
               </div>
-            ))}
+              
+              {loading ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {[...Array(4)].map((_, idx) => (
+                    <div key={idx} className="glass-card h-96 animate-pulse" />
+                  ))}
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {news.slice(0, 4).map((item) => (
+                    <NewsCard key={item.id} {...item} />
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
-        </div>
 
-        {/* News Feed */}
-        <div>
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold text-foreground">Verified News Feed</h2>
+          {/* Sidebar */}
+          <div className="space-y-6">
+            {/* Trending Widget */}
+            <div className="glass-card p-6">
+              <TrendWidget limit={5} />
+            </div>
+
+            {/* History Widget */}
+            <div className="glass-card p-6">
+              <ClaimHistoryPanel maxItems={3} showFilters={false} />
+            </div>
           </div>
-          
-          {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {[...Array(6)].map((_, idx) => (
-                <div key={idx} className="glass-card h-96 animate-pulse" />
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {news.map((item) => (
-                <NewsCard key={item.id} {...item} />
-              ))}
-            </div>
-          )}
         </div>
       </div>
 

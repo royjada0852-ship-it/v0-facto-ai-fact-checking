@@ -11,6 +11,8 @@ import { FloatingAssistantButton } from '@/components/FloatingAssistantButton'
 import { Share2, Flag, ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
+import { CommunityVotingWidget } from '@/components/CommunityVotingWidget'
+import { RelatedFactChecks } from '@/components/RelatedFactChecks'
 
 interface FactCheckResult {
   resultId: string
@@ -136,27 +138,16 @@ function ResultsContent() {
                 </p>
               </div>
 
-              {/* Quick Stats */}
-              <div className="glass-card p-6 space-y-4">
-                <h3 className="font-semibold text-foreground">Quick Stats</h3>
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm text-muted-foreground">Verdict</span>
-                    <span className="text-sm font-semibold text-foreground">{result.verdict}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm text-muted-foreground">Confidence</span>
-                    <span className="text-sm font-semibold text-accent">{result.confidence}%</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm text-muted-foreground">Sources</span>
-                    <span className="text-sm font-semibold text-foreground">{result.sources.length}</span>
-                  </div>
-                </div>
+              {/* Community Voting */}
+              <CommunityVotingWidget resultId={resultId} />
+
+              {/* Related Fact Checks */}
+              <div className="glass-card p-6">
+                <RelatedFactChecks />
               </div>
 
               {/* Call to Action */}
-              <div className="glass-card p-6 space-y-3 text-center">
+              <div className="glass-card p-6 space-y-3 text-center bg-gradient-to-br from-accent/10 to-purple-500/10">
                 <h4 className="font-semibold text-foreground">Check More Claims</h4>
                 <p className="text-sm text-muted-foreground">
                   Use our AI assistant to verify other content you encounter online
