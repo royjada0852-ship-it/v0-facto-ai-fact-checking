@@ -1,7 +1,8 @@
 'use client'
 
+import { type VoiceSpeed } from './resultFormatter'
+
 export type OutputMode = 'text' | 'voice' | 'both'
-export type VoiceSpeed = 'slow' | 'normal' | 'fast'
 
 export interface UserPreferences {
   outputMode: OutputMode

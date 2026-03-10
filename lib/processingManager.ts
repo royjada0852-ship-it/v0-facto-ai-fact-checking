@@ -1,13 +1,15 @@
 // Processing State Manager
 // Manages background fact-checking with scroll lock and progress tracking
 
+import { type FactCheckResult } from './resultFormatter'
+
 type ProcessingStatus = 'idle' | 'analyzing' | 'processing' | 'complete' | 'error';
 
 export interface ProcessingState {
   status: ProcessingStatus;
   progress: number; // 0-100
   currentStep: string;
-  result?: any;
+  result?: FactCheckResult;
   error?: string;
   startTime?: number;
   estimatedTime?: number;

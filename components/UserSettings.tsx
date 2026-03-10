@@ -4,7 +4,8 @@ import React, { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { X, Settings, Volume2, MessageSquare, Globe } from 'lucide-react'
-import { getPreferences, savePreferences, UserPreferences, OutputMode, VoiceSpeed } from '@/lib/userPreferences'
+import { getPreferences, savePreferences, type UserPreferences, type OutputMode } from '@/lib/userPreferences'
+import { type VoiceSpeed } from '@/lib/resultFormatter'
 
 interface UserSettingsProps {
   isOpen: boolean

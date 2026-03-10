@@ -1,5 +1,7 @@
 'use client'
 
+export type VoiceSpeed = 'slow' | 'normal' | 'fast'
+
 export interface FactCheckResult {
   verdict: 'TRUE' | 'FALSE' | 'MISLEADING' | 'UNVERIFIED'
   confidence: number

@@ -1,7 +1,6 @@
 'use client'
 
-import { FactCheckResult } from './resultFormatter'
-import { formatResultForVoice, VoiceSpeed } from './resultFormatter'
+import { FactCheckResult, formatResultForVoice, type VoiceSpeed } from './resultFormatter'
 
 export interface SpeechOptions {
   rate: number // 0.5 - 2.0
