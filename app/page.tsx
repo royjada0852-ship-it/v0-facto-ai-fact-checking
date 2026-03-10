@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
 import { NewsCard } from '@/components/NewsCard'
 import SiriAssistant from '@/components/SiriAssistant'
+import { FloatingAssistantButton } from '@/components/FloatingAssistantButton'
 import { Search, TrendingUp } from 'lucide-react'
 import Link from 'next/link'
 
